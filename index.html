@@ -43,7 +43,6 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Top Pill */
         .top-pill {
             display: inline-flex;
             align-items: center;
@@ -74,7 +73,6 @@
             50% { transform: scale(1.35); opacity: 0.45; }
         }
 
-        /* Floating Logo */
         .logo-ring {
             width: 118px;
             height: 118px;
@@ -100,7 +98,6 @@
             50% { transform: translateY(-5px); }
         }
 
-        /* Brand Name */
         .brand-title {
             font-family: 'Cinzel', serif;
             font-size: 22px;
@@ -122,7 +119,6 @@
             animation: fadeSlideUp 0.65s ease 0.3s both;
         }
 
-        /* Hindi Hook Banner */
         .hook-box {
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.9));
             border: 1.5px solid rgba(250, 204, 21, 0.65);
@@ -141,7 +137,6 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
         }
 
-        /* Center CTA Button with Shine & Pulse */
         .cta-wrap {
             position: relative;
             margin-bottom: 16px;
@@ -174,8 +169,9 @@
             filter: brightness(1.06);
         }
 
-        .join-channel-btn:active {
-            transform: scale(0.96);
+        .join-channel-btn:active,
+        .join-channel-btn.tapped {
+            filter: brightness(0.95);
         }
 
         .join-channel-btn::before {
@@ -214,7 +210,6 @@
             color: #fde047;
         }
 
-        /* 10-Min Withdrawal Highlight */
         .withdraw-banner {
             display: flex;
             align-items: center;
@@ -231,10 +226,9 @@
             animation: fadeSlideUp 0.65s ease 0.48s both;
         }
 
-        /* GST & Trade License Row */
         .verify-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 10px;
             margin-bottom: 16px;
             animation: fadeSlideUp 0.65s ease 0.54s both;
@@ -244,7 +238,7 @@
             background: linear-gradient(135deg, rgba(21, 128, 61, 0.28), rgba(6, 78, 59, 0.35));
             border: 1.5px solid rgba(250, 204, 21, 0.55);
             border-radius: 13px;
-            padding: 10px 8px;
+            padding: 10px 12px;
             font-size: 12.5px;
             font-weight: 700;
             color: #ecfdf5;
@@ -259,7 +253,15 @@
             font-size: 14px;
         }
 
-        /* Footer Policy Links */
+        .verify-card a {
+            color: #ecfdf5;
+            text-decoration: none;
+        }
+
+        .verify-card a:hover {
+            color: #fde047;
+        }
+
         .footer-links {
             display: flex;
             flex-wrap: wrap;
@@ -290,7 +292,6 @@
             line-height: 1.4;
         }
 
-        /* Info Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -360,31 +361,26 @@
 <body>
 
     <main class="page-card">
-        <!-- Status Badge -->
         <div class="top-pill">
             <span class="live-dot"></span>
             OFFICIAL CHANNEL • LIVE
         </div>
 
-        <!-- Brand Logo -->
         <div class="logo-ring">
             <img
-                src="logo.jpg"
+                src="https://coastal-olive-t2uridnr.edgeone.dev/"
                 alt="THE SEA CARGO OFFICIAL Logo"
-                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%230b172a%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>SEA CARGO</text></svg>';"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect width=%22150%22 height=%22150%22 fill=%22%230b172a%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 font-weight=%22bold%22%3ESEA CARGO%3C/text%3E%3C/svg%3E';"
             >
         </div>
 
-        <!-- Title -->
         <h1 class="brand-title">THE SEA CARGO OFFICIAL⚓</h1>
         <p class="brand-sub">Maritime & Cargo Platform • Connect • Ship • Grow</p>
 
-        <!-- Hook -->
         <div class="hook-box">
             <p class="hook-text">पैसे से पैसा बनता है — आज ही ज्वाइन करो</p>
         </div>
 
-        <!-- Main WhatsApp Channel Button -->
         <div class="cta-wrap">
             <a
                 href="https://whatsapp.com/channel/0029VbADANUJZg41N12YVV3s"
@@ -401,25 +397,19 @@
             </a>
         </div>
 
-        <!-- 10-Min Withdrawal Highlight -->
         <div class="withdraw-banner">
             <span>⚡</span>
             <span>Withdraw Within 10 Minutes</span>
         </div>
 
-        <!-- GST Verified & Trade License -->
+        <!-- Certifications -->
         <div class="verify-grid">
             <div class="verify-card">
                 <span class="tick">✔</span>
-                <span>GST Verified</span>
-            </div>
-            <div class="verify-card">
-                <span class="tick">✔</span>
-                <span>Trade License</span>
+                <a href="https://sporting-red-6pvwd9ll.edgeone.dev/" target="_blank" rel="noopener noreferrer">Certifications</a>
             </div>
         </div>
 
-        <!-- Footer -->
         <footer class="footer-links">
             <a href="#terms" data-modal="terms">Terms</a>
             <span>•</span>
@@ -430,7 +420,6 @@
         </footer>
     </main>
 
-    <!-- Policy / Disclosure Modal -->
     <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
             <div class="modal-header">
@@ -444,9 +433,9 @@
     <script>
         const btn = document.getElementById("whatsappChannelBtn");
         btn.addEventListener("click", () => {
-            btn.style.transform = "scale(0.95)";
+            btn.classList.add("tapped");
             setTimeout(() => {
-                btn.style.transform = "";
+                btn.classList.remove("tapped");
             }, 160);
         });
 
@@ -482,9 +471,18 @@
             });
         });
 
-        closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+        function closeModal() {
+            modal.classList.remove("open");
+        }
+
+        closeModalBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", (e) => {
-            if (e.target === modal) modal.classList.remove("open");
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("open")) {
+                closeModal();
+            }
         });
     </script>
 </body>
