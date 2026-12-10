@@ -290,6 +290,67 @@
             line-height: 1.4;
         }
 
+        /* Info Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 14, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            max-width: 390px;
+            width: 100%;
+            background: #0b1424;
+            border: 1.5px solid rgba(250, 204, 21, 0.6);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: left;
+            color: #e2e8f0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fde047;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
+        .modal-body {
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
         @keyframes fadeSlideUp {
             0% { opacity: 0; transform: translateY(14px); }
             100% { opacity: 1; transform: translateY(0); }
@@ -305,9 +366,13 @@
             OFFICIAL CHANNEL • LIVE
         </div>
 
-        <!-- Brand Logo (Apne logo ki file ka path/URL yahan rakhein) -->
+        <!-- Brand Logo -->
         <div class="logo-ring">
-            <img src="logo.jpg" alt="THE SEA CARGO OFFICIAL Logo" onerror="this.src='https://via.placeholder.com/150/0b172a/facc15?text=SEA+CARGO'">
+            <img
+                src="logo.jpg"
+                alt="THE SEA CARGO OFFICIAL Logo"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%230b172a%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>SEA CARGO</text></svg>';"
+            >
         </div>
 
         <!-- Title -->
@@ -325,6 +390,7 @@
                 href="https://whatsapp.com/channel/0029VbADANUJZg41N12YVV3s"
                 class="join-channel-btn"
                 id="whatsappChannelBtn"
+                target="_blank"
                 rel="noopener noreferrer"
             >
                 <svg class="wa-icon" viewBox="0 0 448 512" aria-hidden="true">
@@ -355,14 +421,25 @@
 
         <!-- Footer -->
         <footer class="footer-links">
-            <a href="#terms">Terms</a>
+            <a href="#terms" data-modal="terms">Terms</a>
             <span>•</span>
-            <a href="#privacy">Privacy</a>
+            <a href="#privacy" data-modal="privacy">Privacy</a>
             <span>•</span>
-            <a href="#risk">Risk Disclosure</a>
+            <a href="#risk" data-modal="risk">Risk Disclosure</a>
             <p class="footer-note">Follow THE SEA CARGO OFFICIAL⚓ on WhatsApp for official updates.</p>
         </footer>
     </main>
+
+    <!-- Policy / Disclosure Modal -->
+    <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Information</h2>
+                <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
 
     <script>
         const btn = document.getElementById("whatsappChannelBtn");
@@ -371,6 +448,43 @@
             setTimeout(() => {
                 btn.style.transform = "";
             }, 160);
+        });
+
+        const modal = document.getElementById("infoModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+
+        const modalContent = {
+            terms: {
+                title: "Terms & Conditions",
+                text: "By accessing this page or joining the WhatsApp channel, you agree to use shared updates for informational purposes only and comply with applicable laws and platform rules."
+            },
+            privacy: {
+                title: "Privacy Notice",
+                text: "This static landing page does not collect personal form data directly. Clicking the WhatsApp channel link opens WhatsApp under WhatsApp's own privacy terms."
+            },
+            risk: {
+                title: "Risk Disclosure",
+                text: "Any financial, trading, or return-related activity carries risk, and past performance or promotional claims do not guarantee future results. Review official terms carefully before participating."
+            }
+        };
+
+        document.querySelectorAll("[data-modal]").forEach((link) => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const key = link.getAttribute("data-modal");
+                const item = modalContent[key];
+                if (!item) return;
+                modalTitle.textContent = item.title;
+                modalBody.textContent = item.text;
+                modal.classList.add("open");
+            });
+        });
+
+        closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.remove("open");
         });
     </script>
 </body>
