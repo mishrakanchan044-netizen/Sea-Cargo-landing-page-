@@ -16,7 +16,7 @@
 
         body {
             background:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(16, 24, 39, 0.85) 38%, #040508 82%),
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.24) 0%, rgba(16, 24, 39, 0.88) 38%, #040508 82%),
                 linear-gradient(180deg, #090b10 0%, #020305 100%);
             color: #ffffff;
             min-height: 100vh;
@@ -80,13 +80,13 @@
         }
 
         .logo-ring {
-            width: 118px;
-            height: 118px;
+            width: 124px;
+            height: 124px;
             margin: 0 auto 12px;
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, #fff3b0, #eab308, #854d0e, #fde047);
-            box-shadow: 0 0 32px rgba(234, 179, 8, 0.5);
+            box-shadow: 0 0 32px rgba(234, 179, 8, 0.52);
             animation: fadeSlideUp 0.65s ease 0.18s both, floatSlow 3.6s ease-in-out 0.8s infinite;
         }
 
@@ -232,23 +232,31 @@
             animation: fadeSlideUp 0.65s ease 0.48s both;
         }
 
-        /* Lower Showcase Picture */
         .lower-showcase {
             margin-bottom: 16px;
             padding: 6px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(253, 224, 71, 0.55), rgba(133, 77, 14, 0.45), rgba(250, 204, 21, 0.55));
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(234, 179, 8, 0.2);
+            background: linear-gradient(135deg, rgba(253, 224, 71, 0.6), rgba(133, 77, 14, 0.45), rgba(250, 204, 21, 0.6));
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 20px rgba(234, 179, 8, 0.22);
             animation: fadeSlideUp 0.65s ease 0.54s both;
+            cursor: zoom-in;
         }
 
         .lower-showcase img {
             width: 100%;
-            max-height: 220px;
+            height: auto;
             object-fit: cover;
             border-radius: 12px;
             background: #07080c;
             display: block;
+        }
+
+        .zoom-hint {
+            margin-top: 6px;
+            font-size: 10.5px;
+            color: #fde68a;
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
 
         .footer-links {
@@ -284,7 +292,7 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(2, 4, 9, 0.84);
+            background: rgba(2, 4, 9, 0.88);
             display: none;
             align-items: center;
             justify-content: center;
@@ -306,6 +314,20 @@
             text-align: left;
             color: #e2e8f0;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-box.zoom-box {
+            max-width: 94vw;
+            width: auto;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .zoom-box img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 12px;
+            display: block;
         }
 
         .modal-header {
@@ -357,7 +379,7 @@
 
         <div class="logo-ring">
             <img
-                src="https://coastal-olive-t2uridnr.edgeone.dev/"
+                src="logo.jpg"
                 alt="THE SEA CARGO OFFICIAL Logo"
                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect width=%22150%22 height=%22150%22 fill=%22%230b172a%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22 font-weight=%22bold%22%3ESEA CARGO%3C/text%3E%3C/svg%3E';"
             >
@@ -391,12 +413,13 @@
             <span>Withdraw Within 10 Minutes</span>
         </div>
 
-        <div class="lower-showcase">
+        <div class="lower-showcase" id="certShowcase" title="Tap to zoom">
             <img
-                src="https://sporting-red-6pvwd9ll.edgeone.dev/"
-                alt="THE SEA CARGO OFFICIAL Showcase"
-                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22380%22 height=%22160%22%3E%3Crect width=%22380%22 height=%22160%22 fill=%22%230b172a%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2216%22 font-weight=%22bold%22%3ESEA CARGO OFFICIAL%3C/text%3E%3C/svg%3E';"
+                src="cert.jpg"
+                alt="Verifications and Accreditations"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22380%22 height=%22160%22%3E%3Crect width=%22380%22 height=%22160%22 fill=%22%230b172a%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22Arial,sans-serif%22 font-size=%2216%22 font-weight=%22bold%22%3EVERIFICATIONS %26 ACCREDITATIONS%3C/text%3E%3C/svg%3E';"
             >
+            <div class="zoom-hint">Tap image to view full size</div>
         </div>
 
         <footer class="footer-links">
@@ -410,7 +433,7 @@
     </main>
 
     <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-box">
+        <div class="modal-box" id="modalBox">
             <div class="modal-header">
                 <h2 class="modal-title" id="modalTitle">Information</h2>
                 <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
@@ -429,6 +452,7 @@
         });
 
         const modal = document.getElementById("infoModal");
+        const modalBox = document.getElementById("modalBox");
         const modalTitle = document.getElementById("modalTitle");
         const modalBody = document.getElementById("modalBody");
         const closeModalBtn = document.getElementById("closeModalBtn");
@@ -454,14 +478,24 @@
                 const key = link.getAttribute("data-modal");
                 const item = modalContent[key];
                 if (!item) return;
+                modalBox.classList.remove("zoom-box");
                 modalTitle.textContent = item.title;
                 modalBody.textContent = item.text;
                 modal.classList.add("open");
             });
         });
 
+        const certShowcase = document.getElementById("certShowcase");
+        certShowcase.addEventListener("click", () => {
+            modalBox.classList.add("zoom-box");
+            modalTitle.textContent = "Verifications & Accreditations";
+            modalBody.innerHTML = '<img src="cert.jpg" alt="Verifications and Accreditations Full View">';
+            modal.classList.add("open");
+        });
+
         function closeModal() {
             modal.classList.remove("open");
+            modalBox.classList.remove("zoom-box");
         }
 
         closeModalBtn.addEventListener("click", closeModal);
